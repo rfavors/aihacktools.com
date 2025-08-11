@@ -1,0 +1,306 @@
+# =============================================================================
+# AI HackTools .gitignore
+# =============================================================================
+
+# =============================================================================
+# ENVIRONMENT & CONFIGURATION
+# =============================================================================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+config/local.js
+config/local.json
+
+# =============================================================================
+# NODE.JS
+# =============================================================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.npm
+.yarn-integrity
+.pnp
+.pnp.js
+
+# =============================================================================
+# LOGS
+# =============================================================================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.grunt
+
+# =============================================================================
+# RUNTIME DATA
+# =============================================================================
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# =============================================================================
+# COVERAGE & TESTING
+# =============================================================================
+coverage/
+.nyc_output
+.coverage
+*.lcov
+.jest
+jest-coverage/
+test-results/
+
+# =============================================================================
+# UPLOADS & USER CONTENT
+# =============================================================================
+uploads/
+static/uploads/
+public/uploads/
+temp/
+tmp/
+*.tmp
+
+# =============================================================================
+# DATABASE
+# =============================================================================
+*.sqlite
+*.sqlite3
+*.db
+database.json
+db.json
+migrations/
+backups/
+*.sql
+*.dump
+
+# =============================================================================
+# CACHE & TEMPORARY FILES
+# =============================================================================
+.cache/
+.temp/
+.tmp/
+cache/
+*.cache
+.eslintcache
+.stylelintcache
+
+# =============================================================================
+# BUILD OUTPUTS
+# =============================================================================
+build/
+dist/
+out/
+.next/
+.nuxt/
+.vuepress/dist
+.serverless/
+.fusebox/
+.dynamodb/
+
+# =============================================================================
+# EDITOR & IDE
+# =============================================================================
+# VSCode
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+.\#*
+
+# =============================================================================
+# OPERATING SYSTEM
+# =============================================================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# =============================================================================
+# SECURITY & KEYS
+# =============================================================================
+*.pem
+*.key
+*.crt
+*.csr
+*.p12
+*.pfx
+*.jks
+secrets/
+keys/
+certs/
+ssl/
+.ssh/
+
+# =============================================================================
+# DOCKER
+# =============================================================================
+.dockerignore
+Dockerfile.local
+docker-compose.override.yml
+docker-compose.local.yml
+.docker/
+
+# =============================================================================
+# PACKAGE MANAGERS
+# =============================================================================
+# Yarn
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+.pnp.*
+
+# npm
+package-lock.json
+.npm
+
+# pnpm
+pnpm-lock.yaml
+.pnpm-store/
+
+# =============================================================================
+# MONITORING & ANALYTICS
+# =============================================================================
+.monitoring/
+metrics/
+analytics/
+*.metrics
+*.analytics
+
+# =============================================================================
+# DOCUMENTATION BUILD
+# =============================================================================
+docs/build/
+docs/dist/
+.docusaurus/
+
+# =============================================================================
+# MISC
+# =============================================================================
+*.tgz
+*.tar.gz
+*.zip
+*.rar
+*.7z
+*.bak
+*.backup
+*.old
+*.orig
+*.rej
+*.patch
+
+# =============================================================================
+# DEVELOPMENT TOOLS
+# =============================================================================
+.webpack/
+.parcel-cache/
+.rollup.cache/
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+
+# =============================================================================
+# LINTING & FORMATTING
+# =============================================================================
+.eslintcache
+.stylelintcache
+.prettiercache
+
+# =============================================================================
+# TESTING
+# =============================================================================
+.jest/
+jest.config.local.js
+test-results.xml
+coverage.xml
+
+# =============================================================================
+# PROFILING
+# =============================================================================
+*.cpuprofile
+*.heapprofile
+*.heapsnapshot
+isolate-*
+
+# =============================================================================
+# CUSTOM PROJECT SPECIFIC
+# =============================================================================
+# Add your custom ignores here
+# custom-folder/
+# *.custom
+
+# =============================================================================
+# KEEP THESE FILES (NEGATION PATTERNS)
+# =============================================================================
+# Uncomment if you want to keep certain files that would otherwise be ignored
+# !important-file.env
+# !config/production.json
+# !uploads/.gitkeep

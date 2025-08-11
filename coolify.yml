@@ -1,0 +1,88 @@
+# Coolify Configuration for AI HackTools
+# This file defines the deployment configuration for Coolify
+
+version: '1.0'
+
+services:
+  ai-hacktools:
+    image: 'ai-hacktools:latest'
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - '3000:3000'
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DB_HOST: '${DB_HOST}'
+      DB_PORT: '${DB_PORT:-5432}'
+      DB_NAME: '${DB_NAME}'
+      DB_USER: '${DB_USER}'
+      DB_PASSWORD: '${DB_PASSWORD}'
+      DATABASE_URL: '${DATABASE_URL}'
+      JWT_SECRET: '${JWT_SECRET}'
+      SESSION_SECRET: '${SESSION_SECRET}'
+      BASE_URL: '${BASE_URL}'
+      CLIENT_URL: '${CLIENT_URL}'
+      CORS_ORIGIN: '${CORS_ORIGIN}'
+      # Optional services
+      OPENAI_API_KEY: '${OPENAI_API_KEY}'
+      STRIPE_SECRET_KEY: '${STRIPE_SECRET_KEY}'
+      STRIPE_PUBLISHABLE_KEY: '${STRIPE_PUBLISHABLE_KEY}'
+      STRIPE_WEBHOOK_SECRET: '${STRIPE_WEBHOOK_SECRET}'
+      EMAIL_HOST: '${EMAIL_HOST}'
+      EMAIL_PORT: '${EMAIL_PORT}'
+      EMAIL_USER: '${EMAIL_USER}'
+      EMAIL_PASS: '${EMAIL_PASS}'
+      EMAIL_FROM: '${EMAIL_FROM}'
+      REDIS_URL: '${REDIS_URL}'
+    volumes:
+      - 'ai-hacktools-uploads:/app/uploads'
+      - 'ai-hacktools-logs:/app/logs'
+    restart: unless-stopped
+    healthcheck:
+      test: ['CMD', 'node', '-e', "require('http').get('http://localhost:3000/health', (res) => { process.exit(res.statusCode === 200 ? 0 : 1) }).on('error', () => process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    depends_on:
+      - postgres
+
+  postgres:
+    image: 'postgres:15-alpine'
+    environment:
+      POSTGRES_DB: '${DB_NAME}'
+      POSTGRES_USER: '${DB_USER}'
+      POSTGRES_PASSWORD: '${DB_PASSWORD}'
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - 'ai-hacktools-postgres:/var/lib/postgresql/data'
+    restart: unless-stopped
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${DB_USER} -d ${DB_NAME}']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  redis:
+    image: 'redis:7-alpine'
+    volumes:
+      - 'ai-hacktools-redis:/data'
+    restart: unless-stopped
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+volumes:
+  ai-hacktools-postgres:
+  ai-hacktools-redis:
+  ai-hacktools-uploads:
+  ai-hacktools-logs:
+
+networks:
+  default:
+    name: ai-hacktools-network
